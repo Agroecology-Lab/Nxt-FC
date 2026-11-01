@@ -63,6 +63,10 @@ for _, path in tracked():
 # vendored patches: numbered, contiguous, real diffs, no stale board patch
 patch_dir = ROOT / "ardupilot" / "patches"
 patches = sorted(patch_dir.glob("*.patch"))
+# install-into-ardupilot.sh only applies patch_dir/*.patch, so a patch in a subdirectory is skipped silently
+for stray in sorted(patch_dir.rglob("*.patch")):
+    if stray.parent != patch_dir:
+        err(f"{stray.relative_to(ROOT)}: not applied, move it up to ardupilot/patches/")
 for i, patch in enumerate(patches, start=1):
     if not re.fullmatch(rf"{i:04d}-.+\.patch", patch.name):
         err(f"{patch.name}: expected sequence number {i:04d}")
