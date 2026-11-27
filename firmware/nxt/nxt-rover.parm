@@ -1,0 +1,29 @@
+# ArduRover defaults for NxtPX4v2_EMM (NxtFC-DUAL).
+# Serial map from the NxtPX4v2 hwdef SERIAL_ORDER:
+#   SERIAL1 = USART2 (TELEM1, PD5 TX / PD6 RX)
+#   SERIAL2 = UART4  (TELEM2, PB9 TX / PB8 RX)   unused here
+#   SERIAL3 = USART1 (GPS1,   PA9 TX / PA10 RX)
+#   SERIAL4 = USART3 (DJI O3, PD8 TX / PD9 RX)   left alone
+#   SERIAL5 = UART7  (ESC telem, RX only)        left alone
+#   SERIAL6 = UART5  (RC in)                     left alone
+#   SERIAL7 = UART8  (TELEM3, PE1 TX / PE0 RX)
+
+# --- Dual GPS, moving baseline heading ------------------------------------------
+# GPS1 is the lowest-numbered port set to GPS, so the BASE F9P must sit on the
+# lower number (SERIAL3) and the ROVER on the higher (SERIAL7). Swapping them
+# breaks the moving baseline.
+SERIAL3_PROTOCOL 5
+SERIAL3_BAUD 115
+SERIAL7_PROTOCOL 5
+SERIAL7_BAUD 115
+GPS_TYPE 17
+GPS_TYPE2 18
+GPS_AUTO_CONFIG 1
+# No onboard compass on the Nxt: take yaw from the GPS pair.
+EK3_SRC1_YAW 3
+# Set GPS_MB1_OFS_X/Y/Z to the base-to-rover antenna offset in metres once the
+# antennas are fixed to the vehicle, and check the sign on the bench.
+
+# --- MAVLink2 to the companion computer -----------------------------------------
+SERIAL1_PROTOCOL 2
+SERIAL1_BAUD 115
