@@ -1,9 +1,13 @@
+
+
 # LEVIA H7 ArduPilot Support
 [![CI](https://img.shields.io/github/actions/workflow/status/samuk/levia-h7-ardupilot/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/samuk/levia-h7-ardupilot/actions/workflows/ci.yml)
 [![Upstream drift](https://img.shields.io/github/actions/workflow/status/samuk/levia-h7-ardupilot/upstream-drift.yml?style=flat-square&logo=ardupilot&logoColor=white&label=ArduPilot%20master)](https://github.com/samuk/levia-h7-ardupilot/actions/workflows/upstream-drift.yml)
 
 Board support, diagnostics, and bring-up notes for the custom LEVIA H7 flight
 controller.
+
+Includes [Hiwonder](https://github.com/PX4/PX4-Autopilot/tree/main/src/drivers/hiwonder_emm)
 
 The validated configuration uses an STM32H743 and two genuine Bosch BMI270
 IMUs on SPI1 and SPI4. It builds against an upstream ArduPilot checkout; this
